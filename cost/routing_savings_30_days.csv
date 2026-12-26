@@ -1,0 +1,4 @@
+feature,requests,canary_cost_usd,eligible_models,selected_model,routing_status,routed_cost_usd,savings_usd
+Records Access,12000,5.85728545,,,FALLBACK_REQUIRED,,
+Scheduling,12000,4.7796816,gpt-4o,gpt-4o,MODEL_SELECTED,16.2215825,-11.4419009
+Triage,12000,7.62396195,,,FALLBACK_REQUIRED,,

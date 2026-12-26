@@ -1,0 +1,7 @@
+model,feature,bleu_4,rouge_l,token_f1,correctness,groundedness,relevance,helpfulness,judge_overall,cases_evaluated,valid_judge_results,gate_passes,feature_gate
+gpt-4o,Records Access,0.16141999999999998,0.3714,0.37263999999999997,4.6,4.6,5.0,4.8,4.76,5,5,4,FAIL
+gpt-4o,Scheduling,0.18614,0.39344,0.41904,5.0,5.0,5.0,5.0,5.0,5,5,5,PASS
+gpt-4o,Triage,0.06354,0.22976000000000002,0.29842,3.8,3.8,5.0,4.4,4.279999999999999,5,5,2,FAIL
+gpt-4o-mini,Records Access,0.14822,0.39039999999999997,0.38949999999999996,4.6,4.6,5.0,4.8,4.76,5,5,4,FAIL
+gpt-4o-mini,Scheduling,0.1789,0.39560000000000006,0.43010000000000004,4.6,4.6,5.0,4.8,4.76,5,5,4,FAIL
+gpt-4o-mini,Triage,0.04898,0.2332,0.31218,3.8,3.8,4.6,4.2,4.12,5,5,2,FAIL

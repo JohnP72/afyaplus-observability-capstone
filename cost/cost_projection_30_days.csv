@@ -1,0 +1,12 @@
+breakdown,model,requests,input_tokens,output_tokens,projected_cost_usd,feature
+by_model,gpt-4o,9000,2345738,961286,15.477205,
+by_model,gpt-4o-mini,27000,7047124,2877759,2.783724,
+by_feature,,12000,3131945,1197891,5.85728545,Records Access
+by_feature,,12000,3130209,839606,4.7796816,Scheduling
+by_feature,,12000,3130708,1801548,7.62396195,Triage
+by_model_and_feature,gpt-4o,3000,782490,301054,4.966765,Records Access
+by_model_and_feature,gpt-4o,3000,781047,209673,4.0493475,Scheduling
+by_model_and_feature,gpt-4o,3000,782201,450559,6.4610925,Triage
+by_model_and_feature,gpt-4o-mini,9000,2349455,896837,0.89052045,Records Access
+by_model_and_feature,gpt-4o-mini,9000,2349162,629933,0.7303341,Scheduling
+by_model_and_feature,gpt-4o-mini,9000,2348507,1350989,1.16286945,Triage

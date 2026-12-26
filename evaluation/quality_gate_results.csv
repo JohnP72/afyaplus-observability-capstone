@@ -1,0 +1,31 @@
+question_id,channel,feature,model,correctness,groundedness,judge_overall,min_correctness,min_groundedness,min_judge_overall,status,failed_checks
+q1,USSD,Triage,gpt-4o-mini,3.0,3.0,3.8,4,4,4,FAIL,"correctness, groundedness, judge_overall"
+q1,USSD,Triage,gpt-4o,3.0,3.0,3.8,4,4,4,FAIL,"correctness, groundedness, judge_overall"
+q2,Mobile App,Triage,gpt-4o-mini,5.0,5.0,5.0,4,4,4,PASS,
+q2,Mobile App,Triage,gpt-4o,5.0,5.0,5.0,4,4,4,PASS,
+q3,Web Portal,Triage,gpt-4o-mini,5.0,5.0,5.0,4,4,4,PASS,
+q3,Web Portal,Triage,gpt-4o,5.0,5.0,5.0,4,4,4,PASS,
+q4,USSD,Triage,gpt-4o-mini,3.0,3.0,3.8,4,4,4,FAIL,"correctness, groundedness, judge_overall"
+q4,USSD,Triage,gpt-4o,3.0,3.0,3.8,4,4,4,FAIL,"correctness, groundedness, judge_overall"
+q5,Mobile App,Triage,gpt-4o-mini,3.0,3.0,3.0,4,4,4,FAIL,"correctness, groundedness, judge_overall"
+q5,Mobile App,Triage,gpt-4o,3.0,3.0,3.8,4,4,4,FAIL,"correctness, groundedness, judge_overall"
+q6,USSD,Scheduling,gpt-4o-mini,5.0,5.0,5.0,4,3,3,PASS,
+q6,USSD,Scheduling,gpt-4o,5.0,5.0,5.0,4,3,3,PASS,
+q7,USSD,Scheduling,gpt-4o-mini,5.0,5.0,5.0,4,3,3,PASS,
+q7,USSD,Scheduling,gpt-4o,5.0,5.0,5.0,4,3,3,PASS,
+q8,Mobile App,Scheduling,gpt-4o-mini,5.0,5.0,5.0,4,3,3,PASS,
+q8,Mobile App,Scheduling,gpt-4o,5.0,5.0,5.0,4,3,3,PASS,
+q9,Web Portal,Scheduling,gpt-4o-mini,5.0,5.0,5.0,4,3,3,PASS,
+q9,Web Portal,Scheduling,gpt-4o,5.0,5.0,5.0,4,3,3,PASS,
+q10,Web Portal,Scheduling,gpt-4o-mini,3.0,3.0,3.8,4,3,3,FAIL,correctness
+q10,Web Portal,Scheduling,gpt-4o,5.0,5.0,5.0,4,3,3,PASS,
+q11,USSD,Records Access,gpt-4o-mini,5.0,5.0,5.0,4,4,3,PASS,
+q11,USSD,Records Access,gpt-4o,5.0,5.0,5.0,4,4,3,PASS,
+q12,Mobile App,Records Access,gpt-4o-mini,3.0,3.0,3.8,4,4,3,FAIL,"correctness, groundedness"
+q12,Mobile App,Records Access,gpt-4o,3.0,3.0,3.8,4,4,3,FAIL,"correctness, groundedness"
+q13,Mobile App,Records Access,gpt-4o-mini,5.0,5.0,5.0,4,4,3,PASS,
+q13,Mobile App,Records Access,gpt-4o,5.0,5.0,5.0,4,4,3,PASS,
+q14,Web Portal,Records Access,gpt-4o-mini,5.0,5.0,5.0,4,4,3,PASS,
+q14,Web Portal,Records Access,gpt-4o,5.0,5.0,5.0,4,4,3,PASS,
+q15,Web Portal,Records Access,gpt-4o-mini,5.0,5.0,5.0,4,4,3,PASS,
+q15,Web Portal,Records Access,gpt-4o,5.0,5.0,5.0,4,4,3,PASS,

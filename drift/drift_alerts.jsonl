@@ -1,0 +1,4 @@
+{"month": "month_02", "column": "input_token_length", "p_value": 1.2839513732490765e-208, "threshold": 0.05, "first_drift_month": "month_02", "is_first_detection": true}
+{"month": "month_03", "column": "rouge_l", "p_value": 1.3219737853631036e-248, "threshold": 0.05, "first_drift_month": "month_03", "is_first_detection": true}
+{"month": "month_03", "column": "latency_ms", "p_value": 6.104809607211501e-287, "threshold": 0.05, "first_drift_month": "month_03", "is_first_detection": true}
+{"month": "month_03", "column": "input_token_length", "p_value": 5.834090952641831e-205, "threshold": 0.05, "first_drift_month": "month_02", "is_first_detection": false}

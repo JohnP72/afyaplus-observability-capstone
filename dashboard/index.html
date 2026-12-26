@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AfyaPlus Executive Observability Dashboard</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #eef3f7; color: #182a3a; font: 16px/1.5 system-ui, sans-serif; }
+    main { max-width: 1240px; margin: auto; padding: 24px; }
+    header { background: #102b3a; color: white; padding: 24px; border-radius: 14px; }
+    h1, h2 { margin: 0 0 12px; line-height: 1.2; }
+    h2 { font-size: 1.2rem; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+    section { background: white; padding: 20px; border: 1px solid #d2dce4; border-radius: 14px; }
+    .wide { grid-column: 1 / -1; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+    th, td { text-align: left; padding: 9px; border-bottom: 1px solid #dce4ea; }
+    th { background: #edf4f7; }
+    progress { width: 100%; height: 18px; accent-color: #087b6c; }
+    select { font: inherit; margin-inline-start: 8px; }
+    p { margin: 8px 0; }
+    .good { color: #06624e; font-weight: 700; }
+    .bad { color: #a52828; font-weight: 700; }
+    @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>AfyaPlus Executive Observability Dashboard</h1>
+      <label for="day">Simulated budget day</label>
+      <select id="day"></select>
+      <p id="refresh" role="status">Loading dashboard…</p>
+    </header>
+
+    <div class="grid">
+      <section>
+        <h2>System Health</h2>
+        <div id="health"></div>
+      </section>
+      <section>
+        <h2>Budget Capital Utilisation</h2>
+        <div id="budget"></div>
+      </section>
+      <section class="wide">
+        <h2>Feature Quality Matrix</h2>
+        <p>Mean scores from the evaluation run. Judge scores are on a 1–5 scale.</p>
+        <div id="quality"></div>
+      </section>
+      <section class="wide">
+        <h2>Drift Vector Status</h2>
+        <div id="drift"></div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const dayPicker = document.getElementById("day");
+    const refreshStatus = document.getElementById("refresh");
+    const money = new Intl.NumberFormat("en-US", {
+      style: "currency", currency: "USD", maximumFractionDigits: 4
+    });
+    const componentNames = {
+      dashboard: "Dashboard API", quality: "Quality data",
+      drift: "Drift data", budget: "Budget data", http: "HTTP handler"
+    };
+    let activeRequest;
+
+    for (let day = 1; day <= 30; day += 1) {
+      dayPicker.add(new Option(`Day ${day}`, String(day)));
+    }
+    dayPicker.value = "30";
+
+    function element(tag, text) {
+      const node = document.createElement(tag);
+      node.textContent = text;
+      return node;
+    }
+
+    function table(headers, rows) {
+      const wrapper = document.createElement("div");
+      wrapper.className = "table-wrap";
+      const result = document.createElement("table");
+      const heading = result.createTHead().insertRow();
+      for (const header of headers) {
+        const cell = element("th", header);
+        cell.scope = "col";
+        heading.append(cell);
+      }
+      const body = result.createTBody();
+      for (const values of rows) {
+        const row = body.insertRow();
+        for (const value of values) row.append(element("td", value));
+      }
+      wrapper.append(result);
+      return wrapper;
+    }
+
+    function show(id, ...nodes) {
+      document.getElementById(id).replaceChildren(...nodes);
+    }
+
+    function number(value, digits = 2) {
+      return value == null || value === "" || !Number.isFinite(Number(value))
+        ? "Unavailable"
+        : Number(value).toFixed(digits);
+    }
+
+    function budgetBar(label, spend, cap) {
+      const item = document.createElement("div");
+      const title = element("p", `${label} · ${money.format(spend)} spent`);
+      item.append(title);
+      if (!Number.isFinite(cap) || cap <= 0) {
+        item.append(element("p", "Budget cap unavailable"));
+        return item;
+      }
+      const percent = (spend / cap) * 100;
+      title.textContent += ` / ${money.format(cap)} cap (${percent.toFixed(1)}%)`;
+      if (spend > cap) title.className = "bad";
+      const bar = document.createElement("progress");
+      bar.max = cap;
+      bar.value = Math.min(spend, cap);
+      bar.setAttribute("aria-label", `${label} budget utilisation`);
+      item.append(bar);
+      return item;
+    }
+
+    function render(data) {
+      const health = data.health;
+      const headline = element("p", `Service status · ${health.status}`);
+      headline.className = health.status === "UP" ? "good" : "bad";
+      const components = Object.keys({ ...health.checks, ...health.exception_counts });
+      show("health", headline, table(["Check", "Status", "Exceptions"], components.map(name => [
+        componentNames[name], health.checks[name] ?? "—", health.exception_counts[name] ?? "—"
+      ])));
+
+      const budget = data.budget;
+      show("budget", ...(budget ? [
+        budgetBar(`Day ${budget.day}`, budget.daily_spend_usd, budget.daily_cap_usd),
+        budgetBar(`Month to day ${budget.day}`, budget.monthly_spend_usd, budget.monthly_cap_usd)
+      ] : [element("p", "Budget data unavailable.")]));
+
+      show("quality", data.quality ? table(
+        ["Feature", "Model", "ROUGE-L", "Correctness", "Groundedness", "Relevance",
+         "Helpfulness", "Overall", "Gate", "Canary share", "Gate-based routing"],
+        data.quality.map(row => [
+          row.feature, row.model, number(row.rouge_l, 3), number(row.correctness),
+          number(row.groundedness), number(row.relevance), number(row.helpfulness),
+          number(row.judge_overall), `${row.feature_gate} (${row.gate_passes}/${row.cases_evaluated})`,
+          `${row.simulated_canary_share_pct}%`, row.recommended_model ?? "Fallback required"
+        ])
+      ) : element("p", "Quality data unavailable."));
+
+      const drift = data.drift;
+      const month = drift ? Number(drift.month.split("_").at(-1)) : null;
+      show("drift", ...(drift ? [
+        element("p", `Latest simulated month · Month ${month} · ${drift.requests} requests`),
+        table(["Signal", "Monthly mean", "Drift"], drift.signals.map(signal => [
+          signal.metric, number(signal.mean, signal.metric === "ROUGE-L" ? 4 : 2),
+          signal.drifted ? "Detected" : "No drift detected"
+        ]))
+      ] : [element("p", "Drift data unavailable.")]));
+    }
+
+    async function refreshDashboard() {
+      activeRequest?.abort();
+      const request = new AbortController();
+      activeRequest = request;
+      try {
+        const response = await fetch(`/api/dashboard?day=${dayPicker.value}`, {
+          signal: request.signal, cache: "no-store"
+        });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const data = await response.json();
+        render(data);
+        refreshStatus.textContent = `Last updated ${new Date().toLocaleTimeString()} · Refreshes every 15 seconds`;
+      } catch (error) {
+        if (error.name === "AbortError") return;
+        refreshStatus.textContent = "Dashboard API unavailable. Retrying automatically.";
+        show("health", element("p", "Service status · DOWN"));
+        for (const id of ["budget", "quality", "drift"]) {
+          show(id, element("p", "Data unavailable."));
+        }
+      }
+    }
+
+    dayPicker.addEventListener("change", refreshDashboard);
+    refreshDashboard();
+    setInterval(refreshDashboard, 15000);
+  </script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+month,requests,mean_rouge_l,mean_latency_ms,mean_input_token_length,drift_rouge_l,drift_latency_ms,drift_input_token_length
+month_01,500,0.4822,902.3688,179.636,False,False,False
+month_02,500,0.4818,893.7444,259.824,False,False,True
+month_03,500,0.33,1342.9432,260.628,True,True,True
